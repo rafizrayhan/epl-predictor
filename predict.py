@@ -82,7 +82,7 @@ def load(y):
     for s in range(y - 8, y + 1):
         f = RAW / f"{code(s)}.csv"
         if s == y and not f.exists(): continue   # new season, no results published yet
-        d = read_csv(f.read_bytes())
+        d = read_csv(f.read_bytes()).copy()
         for k in "HDA":
             d[f"o{k}"] = pd.to_numeric(d.get(f"Avg{k}", d.get(f"BbAv{k}", pd.Series(np.nan, d.index))), errors="coerce")
         d = d.dropna(subset=["HomeTeam", "AwayTeam", "FTHG", "FTAG"])

@@ -16,13 +16,15 @@ Win, draw and loss probabilities for every Premier League match, updated daily, 
 
 Each match is predicted using only earlier matches.
 
-| Season | Accuracy | Brier score | Brier, average rates |
-|---|---|---|---|
-| 2021/22 | 55.0% | 0.564 | 0.648 |
-| 2022/23 | 53.2% | 0.596 | 0.639 |
-| 2023/24 | 58.7% | 0.544 | 0.638 |
-| 2024/25 | 52.4% | 0.590 | 0.657 |
-| 2025/26 | 48.7% | 0.614 | 0.656 |
+| Season | Accuracy | Bookmakers | Brier score | Bookmakers | Average rates |
+|---|---|---|---|---|---|
+| 2021/22 | 55.0% | 57.9% | 0.564 | 0.554 | 0.648 |
+| 2022/23 | 53.2% | 56.1% | 0.596 | 0.574 | 0.639 |
+| 2023/24 | 58.7% | 58.9% | 0.544 | 0.533 | 0.638 |
+| 2024/25 | 52.4% | 54.2% | 0.590 | 0.579 | 0.657 |
+| 2025/26 | 48.7% | 49.5% | 0.614 | 0.610 | 0.656 |
+
+The bookmakers were better in all five seasons. The model is well ahead of simple averages, not ahead of the market.
 
 ## Limits
 
