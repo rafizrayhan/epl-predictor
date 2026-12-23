@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premier League Predictor</title>
+<meta name="claude:search" content="Football match predictor for the 2026/27 Premier League. Shows home win, draw and away win chances as coloured bars for each gameweek, a track record against bookmakers, and a projected final table.">
+<meta name="description" content="Win, draw and loss chances for every Premier League match, updated daily and scored in public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath fill='%2324409a' d='M0 0h4v6H0z'/%3E%3Cpath fill='%23d3dce6' d='M4 0h2v6H4z'/%3E%3Cpath fill='%23b3214f' d='M6 0h3v6H6z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Archivo Variable";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#eaf0f4;--sheet:#fbfdfe;--ink:#17264d;--soft:#53617f;--rule:#b9c6d6;--home:#24409a;--draw:#d3dce6;--away:#b3214f}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 64px}
+header{padding:32px 0 0}
+h1{font-size:clamp(30px,6vw,50px);font-stretch:70%;font-weight:800;line-height:1;margin:0;letter-spacing:-.01em}
+h2{font-size:25px;font-stretch:78%;font-weight:750;line-height:1.15;margin:0}
+h3{font-size:18px;font-weight:700;margin:36px 0 8px}
+p{max-width:66ch;margin:10px 0}
+.soft{color:var(--soft)}.small{font-size:14px}
+nav{display:flex;gap:26px;margin:22px 0 26px;border-bottom:2px solid var(--ink);overflow-x:auto}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;padding:8px 0 10px;white-space:nowrap;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--away)}
+a{color:var(--home)}
+:focus-visible{outline:3px solid var(--away);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{margin-right:auto}
+button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);height:40px;padding:0 14px;cursor:pointer;border-radius:0}
+button:disabled{opacity:.35;cursor:default}
+.key{display:flex;gap:18px;font-size:14px;margin:0 0 10px;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.coupon{background:var(--sheet);border:1.5px solid var(--ink)}
+.day{font-weight:700;padding:9px 16px;border-bottom:1px solid var(--rule);background:#dfe8ef}
+.m{display:grid;grid-template-columns:58px 1fr 350px 1fr;gap:4px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.m:last-child{border-bottom:0}
+.t{font-weight:650;font-size:17px;line-height:1.2}.t.h{text-align:right}
+.strip{display:flex;height:34px;font-weight:700;font-size:15px}
+.strip span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.H{background:var(--home);color:#fff}.D{background:var(--draw);color:var(--ink)}.A{background:var(--away);color:#fff}
+.note{grid-column:2/5;font-size:14px;color:var(--soft);text-align:center}
+.note b{color:var(--ink)}
+.scroll{overflow-x:auto;background:var(--sheet);border:1.5px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;color:var(--soft);font-size:14px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650}
+.heat{background:linear-gradient(var(--c),var(--c)) right/var(--w) 100% no-repeat}
+.cut td{border-bottom:2px solid var(--ink)}
+.warn{background:#fff1c9;border:1.5px solid #8a6500;padding:10px 14px;margin-bottom:18px}
+svg{display:block;width:100%;max-width:420px;height:auto;background:var(--sheet);border:1.5px solid var(--ink)}
+svg text{font:14px "Archivo Variable",Arial,sans-serif;fill:var(--soft)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+@media(max-width:720px){
+ .wrap{padding:0 14px 48px}header{padding-top:22px}nav{gap:20px}
+ .m{grid-template-columns:1fr 1fr;padding:12px;gap:6px 10px}
+ .m .ko{grid-column:1/3;font-size:14px}.t.h{text-align:left}.t.a{text-align:right}
+ .strip{grid-column:1/3;grid-row:3}.note{grid-column:1/3;text-align:left}
+ th,td{padding:8px 7px;font-size:14px}th{white-space:normal;font-size:13px}
+ nav{gap:0;justify-content:space-between}nav a{font-size:14px;font-stretch:88%}
+ .bar h2{width:100%}.bar select{flex:1;min-width:0}
+ .opt{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Premier League Predictor</h1><p class="soft" id="sub">Loading predictions…</p></header>
+<nav aria-label="Pages"><a href="#matches">Matches</a><a href="#record">Track record</a><a href="#table">Projected table</a><a href="#method">How it works</a></nav>
+<main id="main"></main>
+<footer>Made by <a href="https://github.com/rafizrayhan">Rafiz Rayhan</a>. Data from <a href="https://www.football-data.co.uk">football-data.co.uk</a> and <a href="https://github.com/openfootball">openfootball</a>. For interest only, not betting advice.</footer>
+</div>
+<script>
+let D, gw;
+const $=s=>document.querySelector(s), pc=v=>Math.round(v*100)+"%", odd=v=>v<=0?"0%":v<.01?"<1%":v>.99&&v<1?">99%":pc(v), f3=v=>v.toFixed(3);
+const day=d=>new Date(d).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const time=d=>new Date(d).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+// Whole percentages that always add up to 100
+function whole(p){const f=p.map(v=>Math.floor(v*100));let left=100-f.reduce((a,b)=>a+b);p.map((v,i)=>[v*100-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(x=>f[x[1]]++);return f}
+const pick=p=>p.indexOf(Math.max(...p));
+
+function match(m){
+  const w=whole(m.p), won=m.res&&(m.res[0]>m.res[1]?0:m.res[0]===m.res[1]?1:2);
+  let n;
+  if(m.res) n=`<b>Full time ${m.res[0]}-${m.res[1]}</b>, ${won===pick(m.p)?"model's favourite result":`a ${w[won]}% chance`}${m.kind==="live"?"":" (backtest)"}`;
+  else n=`Likely score <b>${m.score[0]}-${m.score[1]}</b>`+(m.kind==="live"?", locked":"");
+  if(m.wait) n+=". Result not in yet";
+  if(m.book){const b=whole(m.book);n+=`. Bookmakers ${b[0]}/${b[1]}/${b[2]}`}
+  return `<div class="m"><div class="ko soft">${m.tbc?"TBC":time(m.ko)}</div><div class="t h">${m.h}</div>
+  <div class="strip" role="img" aria-label="${m.h} win ${w[0]}%, draw ${w[1]}%, ${m.a} win ${w[2]}%">${["H","D","A"].map((c,i)=>`<span class="${c}" style="width:${w[i]}%">${w[i]}${w[i]>9?"%":""}</span>`).join("")}</div>
+  <div class="t a">${m.a}</div><div class="note">${n}</div></div>`}
+
+function matches(){
+  const ms=D.matches.filter(m=>m.gw===gw).sort((a,b)=>(a.tbc?1:0)-(b.tbc?1:0)||a.ko.localeCompare(b.ko)||a.h.localeCompare(b.h));
+  let last="",h="";
+  for(const m of ms){const d=m.tbc?"Postponed, new date to be confirmed":day(m.ko);if(d!==last){h+=`<div class="day">${d}</div>`;last=d}h+=match(m)}
+  const open=ms.some(m=>!m.res), unsure=ms.some(m=>!m.res&&!m.sure&&!m.tbc);
+  $("#main").innerHTML=`<div class="bar"><h2>Gameweek ${gw}</h2><button id="p" aria-label="Previous gameweek" ${gw<2?"disabled":""}>Back</button>
+  <select id="g" aria-label="Choose a gameweek">${[...Array(38)].map((_,i)=>`<option value="${i+1}" ${i+1===gw?"selected":""}>Gameweek ${i+1}${i+1===D.gw?" (next)":""}</option>`).join("")}</select>
+  <button id="n" aria-label="Next gameweek" ${gw>37?"disabled":""}>Next</button></div>
+  <div class="key"><span><i class="H"></i>Home win</span><span><i class="D"></i>Draw</span><span><i class="A"></i>Away win</span></div>
+  <div class="coupon">${h}</div>
+  <p class="small soft">Kick-off times are in your local time.${unsure?" Dates come from the original fixture list until confirmed a few days before.":""}${open?" Predictions update daily and lock before match day.":""}</p>`;
+  const go=v=>{gw=v;matches()};
+  $("#p").onclick=()=>{go(gw-1);($("#p").disabled?$("#n"):$("#p")).focus()};$("#n").onclick=()=>{go(gw+1);($("#n").disabled?$("#p"):$("#n")).focus()};$("#g").onchange=e=>{go(+e.target.value);$("#g").focus()};
+}
+
+function versus(s){
+  const b=s.book, same=b&&b.n===s.n, r=(n,m,c)=>`<tr><td>${n}</td><td>${c}</td><td>${pc(m.acc)}</td><td>${f3(m.brier)}</td></tr>`;
+  return `<div class="scroll"><table><tr><th>Forecast</th><th>Matches</th><th>Correct results</th><th>Brier score</th></tr>${r("This model",s.model,s.n)}${b?r("Bookmakers",b,b.n):""}${r("Average rates",s.base,s.n)}</table></div>${b&&!same?`<p class="small soft">On the ${b.n} matches with odds, the model scored ${f3(b.model.brier)}.</p>`:""}`}
+
+function record(){
+  const x=v=>50+v*320,y=v=>340-v*320;
+  $("#main").innerHTML=`<h2>Track record</h2>
+  <p>Only predictions saved before match day count here. They are never edited. A lower Brier score is better: it rewards being confident and right, and punishes being confident and wrong.</p>
+  <h3>Live predictions, ${D.season}</h3>${D.live?versus(D.live)+(D.live.n<100?`<p class="small soft">${D.live.n} matches is a small sample. Luck still matters more than skill at this stage.</p>`:""):`<p>No live predictions have been scored yet. The first ones appear after the next round of matches.</p>`}
+  ${D.back?`<h3>Earlier this season (backtest)</h3><p>These matches were played before the site went live. The model predicted them afterwards, using only results from before each match.</p>${versus(D.back)}`:""}
+  <h3>Past seasons (backtest)</h3><div class="scroll"><table><tr><th>Season</th><th>Correct results</th><th>Model Brier</th>${D.past.some(s=>s.book)?"<th>Bookmakers Brier</th>":""}<th>Average rates Brier</th></tr>
+  ${D.past.map(s=>`<tr><td>${s.season}</td><td>${pc(s.model.acc)}</td><td>${f3(s.model.brier)}</td>${D.past.some(s=>s.book)?`<td>${s.book?f3(s.book.brier):""}</td>`:""}<td>${f3(s.base.brier)}</td></tr>`).join("")}</table></div>
+  <h3>When the model says 60%, does it happen 60% of the time?</h3><p>Past seasons combined. Dots on the line mean the chances can be trusted. Larger dots cover more predictions.</p>
+  <svg viewBox="0 0 390 390" role="img" aria-label="Chart of predicted chance against how often it happened"><path d="M50 340L370 20" stroke="#b9c6d6" stroke-width="2"/>
+  ${[0,.25,.5,.75,1].map(v=>`<text x="${x(v)}" y="360" text-anchor="middle">${v*100}%</text>${v?`<text x="44" y="${y(v)+5}" text-anchor="end">${v*100}%</text>`:""}`).join("")}
+  ${D.cal.map(c=>`<circle cx="${x(c.said)}" cy="${y(c.happened)}" r="${4+Math.sqrt(c.n)/7}" fill="#24409a" fill-opacity=".85"><title>Said ${pc(c.said)}, happened ${pc(c.happened)} (${c.n} predictions)</title></circle>`).join("")}
+  <text x="370" y="382" text-anchor="end">Predicted chance</text><text x="56" y="16">How often it happened</text></svg>`}
+
+function table(){
+  const c=(v,col)=>`<td class="heat" style="--w:${v*100}%;--c:${col}">${odd(v)}</td>`;
+  $("#main").innerHTML=`<h2>Projected final table</h2><p>The rest of the season played out 10,000 times. <span class="opt">The range covers 8 in 10 of those seasons.</span></p>
+  <div class="scroll"><table><tr><th>Team</th><th class="opt">Played</th><th>Points now</th><th>Projected</th><th class="opt">Range</th><th>Title</th><th>Top four</th><th>Down</th></tr>
+  ${D.table.map((t,i)=>`<tr class="${i===3||i===16?"cut":""}"><td>${i+1}. ${t.team}</td><td class="opt">${t.played}</td><td>${t.pts}</td><td><b>${Math.round(t.xpts)}</b></td><td class="opt">${t.lo} to ${t.hi}</td>${c(t.title,"#c9d5f0")}${c(t.top4,"#c9d5f0")}${c(t.down,"#f1cbd7")}</tr>`).join("")}</table></div>`}
+
+function method(){
+  $("#main").innerHTML=`<h2>How it works</h2>
+  <p>Every team gets an attack rating and a defence rating from its past Premier League matches. Those ratings give the expected goals for each side, and from there the chance of every scoreline.</p>
+  <h3>What goes in</h3><p>Results count for 70% and shots on target for 30%, because shots say something about how a team played beyond the final score. Recent matches count more: a match loses half its weight after a year. This is a version of the Dixon-Coles model, published in 1997.</p>
+  <h3>How predictions are locked</h3><p>The site saves a prediction for every remaining match each day. The last one saved before match day is the one that gets scored. The full history is public on <a href="https://github.com/rafizrayhan/epl-predictor">GitHub</a>.</p>
+  <h3>The likely score</h3><p>This is the most common score for the most likely result. Even the most likely score usually has only about a one in eight chance.</p>
+  <h3>What it does not know</h3><p>Injuries, suspensions, transfers, new managers and line-ups. Promoted teams start with an average rating, or one based on their last spell in the league, so early predictions for them are less certain. The model almost never makes a draw the most likely result, though it does give draws a realistic chance.</p>
+  <h3>The comparison with bookmakers</h3><p>Average odds across bookmakers, collected a day or more before most matches, with their profit margin removed. They are very hard to beat over a full season.</p>`}
+
+const pages={matches,record,table,method};
+function show(){const k=pages[location.hash.slice(1)]?location.hash.slice(1):"matches";document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));pages[k]()}
+function start(d){D=d;gw=d.gw;const old=(Date.now()-new Date(d.updated))/864e5;
+  $("#sub").textContent=`Chances for every ${d.season} match. Updated ${day(d.updated)}, with results up to ${d.through?day(d.through):"the start of the season"}.`;
+  if(old>3&&d.played<380)$("nav").insertAdjacentHTML("beforebegin",`<div class="warn">These predictions are ${Math.floor(old)} days old. The daily update has not run.</div>`);
+  addEventListener("hashchange",show);show()}
+/*DATA*/fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$("#sub").textContent="The predictions could not be loaded. Check your connection and refresh the page."});
+</script>
+</body>
+</html>
