@@ -98,7 +98,7 @@ function matches(){
   for(const m of ms){const d=m.tbc?"Postponed, new date to be confirmed":day(m.ko);if(d!==last){h+=`<div class="day">${d}</div>`;last=d}h+=match(m)}
   const open=ms.some(m=>!m.res), unsure=ms.some(m=>!m.res&&!m.sure&&!m.tbc);
   $("#main").innerHTML=`<div class="bar"><h2>Gameweek ${gw}</h2><button id="p" aria-label="Previous gameweek" ${gw<2?"disabled":""}>Back</button>
-  <select id="g" aria-label="Choose a gameweek">${[...Array(38)].map((_,i)=>`<option value="${i+1}" ${i+1===gw?"selected":""}>Gameweek ${i+1}${i+1===D.gw?" (next)":""}</option>`).join("")}</select>
+  <select id="g" aria-label="Choose a gameweek">${[...Array(38)].map((_,i)=>`<option value="${i+1}" ${i+1===gw?"selected":""}>Gameweek ${i+1}</option>`).join("")}</select>
   <button id="n" aria-label="Next gameweek" ${gw>37?"disabled":""}>Next</button></div>
   <div class="key"><span><i class="H"></i>Home win</span><span><i class="D"></i>Draw</span><span><i class="A"></i>Away win</span></div>
   <div class="coupon">${h}</div>
@@ -128,15 +128,15 @@ function record(){
 function table(){
   const c=(v,col)=>`<td class="heat" style="--w:${v*100}%;--c:${col}">${odd(v)}</td>`;
   $("#main").innerHTML=`<h2>Projected final table</h2><p>The rest of the season played out 10,000 times. <span class="opt">The range covers 8 in 10 of those seasons.</span></p>
-  <div class="scroll"><table><tr><th>Team</th><th class="opt">Played</th><th>Points now</th><th>Projected</th><th class="opt">Range</th><th>Title</th><th>Top four</th><th>Down</th></tr>
-  ${D.table.map((t,i)=>`<tr class="${i===3||i===16?"cut":""}"><td>${i+1}. ${t.team}</td><td class="opt">${t.played}</td><td>${t.pts}</td><td><b>${Math.round(t.xpts)}</b></td><td class="opt">${t.lo} to ${t.hi}</td>${c(t.title,"#c9d5f0")}${c(t.top4,"#c9d5f0")}${c(t.down,"#f1cbd7")}</tr>`).join("")}</table></div>`}
+  <div class="scroll"><table><tr><th>Team</th><th class="opt">Played</th><th class="opt">Points now</th><th>Projected</th><th class="opt">Range</th><th>Title</th><th>Top four</th><th>Down</th></tr>
+  ${D.table.map((t,i)=>`<tr class="${i===3||i===16?"cut":""}"><td>${i+1}. ${t.team}</td><td class="opt">${t.played}</td><td class="opt">${t.pts}</td><td><b>${Math.round(t.xpts)}</b></td><td class="opt">${t.lo} to ${t.hi}</td>${c(t.title,"#c9d5f0")}${c(t.top4,"#c9d5f0")}${c(t.down,"#f1cbd7")}</tr>`).join("")}</table></div>`}
 
 function method(){
   $("#main").innerHTML=`<h2>How it works</h2>
   <p>Every team gets an attack rating and a defence rating from its past Premier League matches. Those ratings give the expected goals for each side, and from there the chance of every scoreline.</p>
   <h3>What goes in</h3><p>Results count for 70% and shots on target for 30%, because shots say something about how a team played beyond the final score. Recent matches count more: a match loses half its weight after a year. This is a version of the Dixon-Coles model, published in 1997.</p>
   <h3>How predictions are locked</h3><p>The site saves a prediction for every remaining match each day. The last one saved before match day is the one that gets scored. The full history is public on <a href="https://github.com/rafizrayhan/epl-predictor">GitHub</a>.</p>
-  <h3>The likely score</h3><p>This is the most common score for the most likely result. Even the most likely score usually has only about a one in eight chance.</p>
+  <h3>The likely score</h3><p>This is the most common score for the most likely result. Even the most likely score usually has only about a one in ten chance.</p>
   <h3>What it does not know</h3><p>Injuries, suspensions, transfers, new managers and line-ups. Promoted teams start with an average rating, or one based on their last spell in the league, so early predictions for them are less certain. The model almost never makes a draw the most likely result, though it does give draws a realistic chance.</p>
   <h3>The comparison with bookmakers</h3><p>Average odds across bookmakers, collected a day or more before most matches, with their profit margin removed. They are very hard to beat over a full season.</p>`}
 
