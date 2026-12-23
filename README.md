@@ -7,7 +7,7 @@ Win, draw and loss probabilities for every Premier League match, updated daily, 
 ## How it works
 
 - **Model:** Dixon-Coles goals model fitted on 70% goals and 30% shots on target. A match loses half its weight after 365 days.
-- **Settings** were chosen on 2018/19 to 2020/21 and left unchanged for every season shown on the site.
+- **Settings** (half-life, shot share, ridge penalty) were chosen on 2018/19 to 2020/21 and are the same for every season shown on the site. One exception to a clean test: a lower starting rating for promoted teams helped slightly on those seasons, but was dropped after it did not help on 2021/22 to 2025/26. The backtest below is therefore not a fully untouched test.
 - **Locking:** each run saves a prediction for every remaining match in `data/snapshots`. The last one saved before match day is the one scored. The commit history shows when each was made.
 - **Benchmark:** average bookmaker odds with the margin removed.
 - **Table:** 10,000 simulations of the remaining matches, including uncertainty in the team ratings.

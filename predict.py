@@ -16,7 +16,7 @@ FD = "https://www.football-data.co.uk"
 OPEN = "https://raw.githubusercontent.com/openfootball/football.json/master"
 UK = ZoneInfo("Europe/London")
 
-# Model settings, chosen on 2018/19 to 2020/21 and then left alone.
+# Model settings, chosen on 2018/19 to 2020/21. See the README for one caveat.
 HALF_LIFE = 365      # days for a match to lose half its weight
 RIDGE = 0.5          # pulls ratings towards the league average
 SHOT_MIX = 0.3       # 30% shots on target (scaled to goals), 70% goals
