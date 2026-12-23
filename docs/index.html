@@ -112,8 +112,8 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}footer 
 <script>
 let D, gw;
 const $=s=>document.querySelector(s), pc=v=>Math.round(v*100)+"%", odd=v=>v<=0?"0%":v<.01?"<1%":v>.99&&v<1?">99%":pc(v), f3=v=>v.toFixed(3);
-const day=d=>new Date(d).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
-const time=d=>new Date(d).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const day=d=>new Date(d).toLocaleDateString("en-GB",{timeZone:"Europe/London",weekday:"long",day:"numeric",month:"long"});
+const time=d=>new Date(d).toLocaleTimeString("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit"});
 // Whole percentages that always add up to 100
 function whole(p){const f=p.map(v=>Math.floor(v*100));let left=100-f.reduce((a,b)=>a+b);p.map((v,i)=>[v*100-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(x=>f[x[1]]++);return f}
 const pick=p=>p.indexOf(Math.max(...p));
@@ -136,14 +136,14 @@ function card(m){
   else if(m.wait)mark=`<span class="mark">Awaiting result</span>`;
   else if(m.kind==="live")mark=`<span class="mark">Locked in</span>`;
   if(m.book&&!m.res){const b=whole(m.book);sub=`Bookmakers: ${b[0]}% home, ${b[1]}% draw, ${b[2]}% away`}
-  return `<article class="card"><div class="meta"><span>${m.tbc?"Date to be confirmed":m.res?"Full time":time(m.ko)}</span>${mark}</div>
+  return `<article class="card"><div class="meta"><span>${m.tbc?"Date to be confirmed":m.res?"Full time":time(m.ko)+" UK time"}</span>${mark}</div>
   <div class="teams"><div>${shirt(m.h)}${m.h}</div><div><span class="big">${(m.res||m.score).join("-")}</span><small>${m.res?"":"Predicted"}</small></div><div>${shirt(m.a)}${m.a}</div></div>
   ${odds(m)}<p class="say">${say}${sub?`<em>${sub}</em>`:""}</p></article>`}
 
 function hero(ms){
   const xp=Object.fromEntries(D.table.map(t=>[t.team,t.xpts])),open=ms.filter(m=>!m.res&&!m.tbc),pool=open.length?open:ms;
   const m=[...pool].sort((a,b)=>xp[b.h]+xp[b.a]-xp[a.h]-xp[a.a])[0];
-  $("#hero").innerHTML=`<div class="in hero"><p class="lead">Big match: ${m.tbc?"date to be confirmed":m.res?"full time":new Date(m.ko).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+time(m.ko)}</p>
+  $("#hero").innerHTML=`<div class="in hero"><p class="lead">Big match: ${m.tbc?"date to be confirmed":m.res?"full time":new Date(m.ko).toLocaleDateString("en-GB",{timeZone:"Europe/London",weekday:"short",day:"numeric",month:"short"})+", "+time(m.ko)+" UK time"}</p>
   <div class="duel"><div class="side">${shirt(m.h)}<b>${m.h}</b></div><div><span class="big">${(m.res||m.score).join("-")}</span><small>${m.res?`We predicted ${m.score.join("-")}`:"Predicted score"}</small></div><div class="side">${shirt(m.a)}<b>${m.a}</b></div></div>
   <p class="verdict">${m.res?(res(m)===pick(m.p)?"Right result":"We missed this one"):verdict(m)}</p>${odds(m)}</div>`;
   const by=f=>[...pool].sort((a,b)=>f(b)-f(a))[0],top=x=>Math.max(...x.p),safe=by(top),close=by(x=>-top(x));
@@ -159,7 +159,7 @@ function matches(){
   <button id="n" aria-label="Next gameweek" ${gw>37?"disabled":""}>Next</button></div>
   ${n.length?`<p>${ok} of ${n.length} results right${n.some(m=>m.kind==="live")?"":" (backtest)"}.</p>`:""}
   ${Object.entries(days).map(([d,l])=>`<div class="day">${d}</div><div class="cards">${l.map(card).join("")}</div>`).join("")}
-  <p class="small soft" style="margin-top:20px">Kick-off times are in your local time.${unsure?" Dates come from the original fixture list until confirmed a few days before.":""}${open?" Predictions update daily and lock before match day.":""}</p>`;
+  <p class="small soft" style="margin-top:20px">All kick-offs are in UK time.${unsure?" Dates come from the original fixture list until confirmed a few days before.":""}${open?" Predictions update daily and lock before match day.":""}</p>`;
   const go=v=>{gw=v;matches()};
   $("#p").onclick=()=>{go(gw-1);($("#p").disabled?$("#n"):$("#p")).focus()};$("#n").onclick=()=>{go(gw+1);($("#n").disabled?$("#p"):$("#n")).focus()};$("#g").onchange=e=>{go(+e.target.value);$("#g").focus()}}
 
