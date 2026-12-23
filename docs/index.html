@@ -159,7 +159,7 @@ function matches(){
   <button id="n" aria-label="Next gameweek" ${gw>37?"disabled":""}>Next</button></div>
   ${n.length?`<p>${ok} of ${n.length} results right${n.some(m=>m.kind==="live")?"":" (backtest)"}.</p>`:""}
   ${Object.entries(days).map(([d,l])=>`<div class="day">${d}</div><div class="cards">${l.map(card).join("")}</div>`).join("")}
-  <p class="small soft" style="margin-top:20px">All kick-offs are in UK time.${unsure?" Dates come from the original fixture list until confirmed a few days before.":""}${open?" Predictions update daily and lock before match day.":""}</p>`;
+  <p class="small soft" style="margin-top:20px">${open?"Predicted scores are the likeliest guess, but any exact score has only about a one in ten chance. The percentages tell you more. ":""}All kick-offs are in UK time.${unsure?" Dates come from the original fixture list until confirmed a few days before.":""}${open?" Predictions update daily and lock before match day.":""}</p>`;
   const go=v=>{gw=v;matches()};
   $("#p").onclick=()=>{go(gw-1);($("#p").disabled?$("#n"):$("#p")).focus()};$("#n").onclick=()=>{go(gw+1);($("#n").disabled?$("#p"):$("#n")).focus()};$("#g").onchange=e=>{go(+e.target.value);$("#g").focus()}}
 
@@ -168,7 +168,7 @@ function versus(s){const b=s.book,c=(n,m,k)=>`<div class="${k}"><span>${n}</span
 
 function record(){
   const x=v=>50+v*320,y=v=>340-v*320,k=D.past.some(s=>s.book);
-  $("#main").innerHTML=`<h2>How good are the predictions?</h2><p>Football is hard to call. Around half of results right is a good season, even for bookmakers. Predictions are saved before match day and never edited.</p>
+  $("#main").innerHTML=`<h2>How good are the predictions?</h2><p>Football is hard to call. Over the past five seasons, our model would have got about ${pc(D.past.reduce((a,s)=>a+s.model.acc*s.n,0)/D.past.reduce((a,s)=>a+s.n,0))} of results right. Predictions are saved before match day and never edited.</p>
   <h3>Live predictions, ${D.season}</h3>${D.live?versus(D.live)+(D.live.n<100?`<p class="small soft">This is still a small sample, so luck matters a lot.</p>`:""):`<p>Nothing to score yet. The first live results appear after the next round of matches.</p>`}
   ${D.back?`<h3>Earlier this season (backtest)</h3><p>These matches were played before the site went live. The model predicted them afterwards, using only results from before each match.</p>${versus(D.back)}`:""}
   <h3>Past seasons (backtest)</h3><div class="scroll"><table><tr><th>Season</th><th>Results right</th><th>Our Brier</th>${k?"<th>Bookmakers Brier</th>":""}<th>Average Brier</th></tr>
